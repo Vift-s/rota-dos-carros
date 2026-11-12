@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AvaliarRouteImport } from './routes/avaliar'
 import { Route as EstoqueRouteImport } from './routes/estoque'
+import { Route as SimuladorRouteImport } from './routes/simulador'
 import { Route as VeiculoIdRouteImport } from './routes/veiculo.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +20,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AvaliarRoute = AvaliarRouteImport.update({
+  id: '/avaliar',
+  path: '/avaliar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EstoqueRoute = EstoqueRouteImport.update({
   id: '/estoque',
   path: '/estoque',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimuladorRoute = SimuladorRouteImport.update({
+  id: '/simulador',
+  path: '/simulador',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VeiculoIdRoute = VeiculoIdRouteImport.update({
@@ -31,31 +43,39 @@ const VeiculoIdRoute = VeiculoIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/avaliar': typeof AvaliarRoute
   '/estoque': typeof EstoqueRoute
+  '/simulador': typeof SimuladorRoute
   '/veiculo/$id': typeof VeiculoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/avaliar': typeof AvaliarRoute
   '/estoque': typeof EstoqueRoute
+  '/simulador': typeof SimuladorRoute
   '/veiculo/$id': typeof VeiculoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/avaliar': typeof AvaliarRoute
   '/estoque': typeof EstoqueRoute
+  '/simulador': typeof SimuladorRoute
   '/veiculo/$id': typeof VeiculoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/estoque' | '/veiculo/$id'
+  fullPaths: '/' | '/avaliar' | '/estoque' | '/simulador' | '/veiculo/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/estoque' | '/veiculo/$id'
-  id: '__root__' | '/' | '/estoque' | '/veiculo/$id'
+  to: '/' | '/avaliar' | '/estoque' | '/simulador' | '/veiculo/$id'
+  id: '__root__' | '/' | '/avaliar' | '/estoque' | '/simulador' | '/veiculo/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AvaliarRoute: typeof AvaliarRoute
   EstoqueRoute: typeof EstoqueRoute
+  SimuladorRoute: typeof SimuladorRoute
   VeiculoIdRoute: typeof VeiculoIdRoute
 }
 
@@ -68,11 +88,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/avaliar': {
+      id: '/avaliar'
+      path: '/avaliar'
+      fullPath: '/avaliar'
+      preLoaderRoute: typeof AvaliarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/estoque': {
       id: '/estoque'
       path: '/estoque'
       fullPath: '/estoque'
       preLoaderRoute: typeof EstoqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulador': {
+      id: '/simulador'
+      path: '/simulador'
+      fullPath: '/simulador'
+      preLoaderRoute: typeof SimuladorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/veiculo/$id': {
@@ -87,7 +121,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AvaliarRoute: AvaliarRoute,
   EstoqueRoute: EstoqueRoute,
+  SimuladorRoute: SimuladorRoute,
   VeiculoIdRoute: VeiculoIdRoute,
 }
 export const routeTree = rootRouteImport
