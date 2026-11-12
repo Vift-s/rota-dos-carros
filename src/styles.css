@@ -33,6 +33,8 @@
   --font-display: "Bebas Neue", sans-serif;
   --font-body: "Barlow", sans-serif;
   --color-hero: var(--hero);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --shadow-race: 0 12px 30px -10px color-mix(in oklab, var(--primary) 55%, transparent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -79,6 +81,8 @@
 :root {
   --radius: 0.5rem;
   --hero: oklch(0.98 0 0);
+  --whatsapp: oklch(0.72 0.19 150);
+  --whatsapp-foreground: oklch(0.99 0 0);
   --background: oklch(0.975 0.003 260);
   --foreground: oklch(0.2 0.01 260);
   --card: oklch(1 0 0);
