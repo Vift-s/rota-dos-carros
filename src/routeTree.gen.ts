@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvaliarRouteImport } from './routes/avaliar'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EstoqueRouteImport } from './routes/estoque'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SimuladorRouteImport } from './routes/simulador'
 import { Route as VeiculoIdRouteImport } from './routes/veiculo.$id'
 
@@ -25,9 +28,24 @@ const AvaliarRoute = AvaliarRouteImport.update({
   path: '/avaliar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EstoqueRoute = EstoqueRouteImport.update({
   id: '/estoque',
   path: '/estoque',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SimuladorRoute = SimuladorRouteImport.update({
@@ -44,14 +62,20 @@ const VeiculoIdRoute = VeiculoIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/avaliar': typeof AvaliarRoute
+  '/chat': typeof ChatRoute
+  '/contato': typeof ContatoRoute
   '/estoque': typeof EstoqueRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/simulador': typeof SimuladorRoute
   '/veiculo/$id': typeof VeiculoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/avaliar': typeof AvaliarRoute
+  '/chat': typeof ChatRoute
+  '/contato': typeof ContatoRoute
   '/estoque': typeof EstoqueRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/simulador': typeof SimuladorRoute
   '/veiculo/$id': typeof VeiculoIdRoute
 }
@@ -59,22 +83,53 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/avaliar': typeof AvaliarRoute
+  '/chat': typeof ChatRoute
+  '/contato': typeof ContatoRoute
   '/estoque': typeof EstoqueRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/simulador': typeof SimuladorRoute
   '/veiculo/$id': typeof VeiculoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/avaliar' | '/estoque' | '/simulador' | '/veiculo/$id'
+  fullPaths:
+    | '/'
+    | '/avaliar'
+    | '/chat'
+    | '/contato'
+    | '/estoque'
+    | '/privacidade'
+    | '/simulador'
+    | '/veiculo/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/avaliar' | '/estoque' | '/simulador' | '/veiculo/$id'
-  id: '__root__' | '/' | '/avaliar' | '/estoque' | '/simulador' | '/veiculo/$id'
+  to:
+    | '/'
+    | '/avaliar'
+    | '/chat'
+    | '/contato'
+    | '/estoque'
+    | '/privacidade'
+    | '/simulador'
+    | '/veiculo/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/avaliar'
+    | '/chat'
+    | '/contato'
+    | '/estoque'
+    | '/privacidade'
+    | '/simulador'
+    | '/veiculo/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvaliarRoute: typeof AvaliarRoute
+  ChatRoute: typeof ChatRoute
+  ContatoRoute: typeof ContatoRoute
   EstoqueRoute: typeof EstoqueRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   SimuladorRoute: typeof SimuladorRoute
   VeiculoIdRoute: typeof VeiculoIdRoute
 }
@@ -95,11 +150,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AvaliarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/estoque': {
       id: '/estoque'
       path: '/estoque'
       fullPath: '/estoque'
       preLoaderRoute: typeof EstoqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/simulador': {
@@ -122,7 +198,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvaliarRoute: AvaliarRoute,
+  ChatRoute: ChatRoute,
+  ContatoRoute: ContatoRoute,
   EstoqueRoute: EstoqueRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   SimuladorRoute: SimuladorRoute,
   VeiculoIdRoute: VeiculoIdRoute,
 }
