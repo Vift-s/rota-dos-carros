@@ -11,6 +11,6 @@ describe("financiamento", () => {
   it("CET é maior que a taxa nominal por causa de tarifas e IOF", () => {
     const s = simulate({ preco: 80000, entrada: 20000, meses: 48, perfil: "bom", seguro: false });
     expect(s.cet).toBeGreaterThan(s.taxa);
-    expect(s.tabela.at(-1)!.saldo).toBeCloseTo(0, 0);
+    expect(s.tabela.at(-1)?.saldo).toBeCloseTo(0, 0);
   });
 });

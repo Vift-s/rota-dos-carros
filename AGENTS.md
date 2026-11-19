@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site architecture
+- Keep public dealership sections in separate TanStack leaf routes with the shared navigation and footer in the root shell, so navigation leaves the homepage.
+- Centralize illustrative inventory and finance calculations in browser-safe library modules; simulations are estimates, never bank approvals.
+- Render inventory photographs through the shared CarArt component and the CDN pointer mapping, so all listing and detail views use the same model image.

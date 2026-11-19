@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { CARS, getCar } from "@/lib/cars";
@@ -7,7 +8,7 @@ import { PageHero } from "@/components/site/Layout";
 import { WhatsIcon } from "@/components/site/Icons";
 
 export const Route = createFileRoute("/simulador")({
-  validateSearch: (s: Record<string, unknown>): { carro?: string } => (typeof s.carro === "string" ? { carro: s.carro } : {}),
+  validateSearch: (s: Record<string, unknown>): { carro?: string } => (typeof s['carro'] === "string" ? { carro: s['carro'] } : {}),
   head: () => ({
     meta: [
       { title: "Simulador de financiamento de veículos | AutoPrime" },
@@ -27,9 +28,9 @@ const PRAZOS = [12, 24, 36, 48, 60];
 function Simulador() {
   const { carro } = Route.useSearch();
   const inicial = getCar(carro ?? "") ?? CARS[0];
-  const [carId, setCarId] = useState(inicial.id);
-  const [preco, setPreco] = useState(inicial.preco);
-  const [entrada, setEntrada] = useState(Math.round(inicial.preco * 0.3));
+  const [carId, setCarId] = useState(inicial?.id ?? "outro");
+  const [preco, setPreco] = useState((inicial?.preco ?? 69900));
+  const [entrada, setEntrada] = useState(Math.round((inicial?.preco ?? 69900) * 0.3));
   const [meses, setMeses] = useState(48);
   const [perfil, setPerfil] = useState<Perfil>("bom");
   const [seguro, setSeguro] = useState(false);
@@ -70,14 +71,14 @@ function Simulador() {
           <div>
             <p className="text-sm font-semibold">Prazo</p>
             <div className="mt-2 grid grid-cols-5 gap-2">
-              {PRAZOS.map((p) => <button key={p} type="button" onClick={() => setMeses(p)} className={`rounded-md border py-2 font-bold ${meses === p ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{p}x</button>)}
+              {PRAZOS.map((p) => <Button variant="outline" key={p} type="button" onClick={() => setMeses(p)} className={`rounded-md border py-2 font-bold ${meses === p ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{p}x</Button>)}
             </div>
           </div>
           <div>
             <p className="text-sm font-semibold">Como está seu crédito? (score)</p>
-            <div className="mt-2 grid grid-cols-3 gap-2 text-sm">
+            <div className="mt-2 grid grid-cols-3 gap-2 text-xs sm:text-sm">
               {([["otimo", "Ótimo (700+)"], ["bom", "Bom (500–700)"], ["regular", "Regular (<500)"]] as const).map(([v, l]) => (
-                <button key={v} type="button" onClick={() => setPerfil(v)} className={`rounded-md border py-2 font-semibold ${perfil === v ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{l}</button>
+                <Button variant="outline" key={v} type="button" onClick={() => setPerfil(v)} className={`rounded-md border py-2 font-semibold ${perfil === v ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{l}</Button>
               ))}
             </div>
           </div>
@@ -87,7 +88,7 @@ function Simulador() {
         <div className="space-y-5">
           <div className="rounded-lg bg-secondary p-6 text-secondary-foreground shadow-race">
             <p className="text-sm uppercase opacity-70">Sua parcela</p>
-            <p className="font-display text-7xl text-primary">{ok ? brl(s.parcela) : "—"}</p>
+            <p className="font-display text-5xl sm:text-7xl text-primary">{ok ? brl(s.parcela) : "—"}</p>
             <p className="opacity-80">{meses} parcelas fixas · 1ª parcela em 30 dias</p>
             <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div><p className="opacity-60">Taxa de juros</p><p className="font-bold">{pct(s.taxa)} a.m. · {pct(s.taxaAnual)} a.a.</p></div>
@@ -111,7 +112,7 @@ function Simulador() {
                 ["Custo total (entrada + parcelas)", brl(s.custoTotal)],
               ].map(([k, v], i) => <div key={k} className={`flex justify-between py-2 ${[2, 7, 10].includes(i) ? "font-bold" : ""}`}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
-            <button onClick={() => setVerTabela(!verTabela)} className="mt-4 text-sm font-bold uppercase text-primary">{verTabela ? "Ocultar" : "Ver"} tabela de amortização</button>
+            <Button variant="outline" onClick={() => setVerTabela(!verTabela)} className="mt-4 text-sm font-bold uppercase text-primary">{verTabela ? "Ocultar" : "Ver"} tabela de amortização</Button>
             {verTabela && (
               <div className="mt-3 max-h-72 overflow-auto rounded border border-border">
                 <table className="w-full text-xs">

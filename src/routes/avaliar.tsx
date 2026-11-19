@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { brl } from "@/lib/finance";
@@ -29,7 +30,7 @@ function Avaliar() {
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
 
   const idade = Math.max(2026 - +f.ano, 0);
-  const valor = BASE[f.tipo] * Math.pow(0.9, idade) * ESTADO[f.estado] * Math.max(1 - (+f.km / 10000) * 0.008, 0.6) * 0.88;
+  const valor = (BASE[f.tipo] ?? 72000) * Math.pow(0.9, idade) * (ESTADO[f.estado] ?? 0.93) * Math.max(1 - (+f.km / 10000) * 0.008, 0.6) * 0.88;
 
   return (
     <>
@@ -49,7 +50,7 @@ function Avaliar() {
           {step === 2 && (<>
             <h2 className="font-display text-3xl">2. Condição</h2>
             <label className="block text-sm font-semibold">Quilometragem<input type="number" required value={f.km} onChange={set("km")} className={field + " mt-1"} /></label>
-            <div className="grid grid-cols-3 gap-2">{Object.keys(ESTADO).map((e) => <button type="button" key={e} onClick={() => setF({ ...f, estado: e })} className={`rounded-md border py-3 font-bold ${f.estado === e ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{e}</button>)}</div>
+            <div className="grid grid-cols-3 gap-2">{Object.keys(ESTADO).map((e) => <Button variant="outline" type="button" key={e} onClick={() => setF({ ...f, estado: e })} className={`rounded-md border py-3 font-bold ${f.estado === e ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{e}</Button>)}</div>
           </>)}
           {step === 3 && (<>
             <h2 className="font-display text-3xl">3. Seus dados</h2>
@@ -59,19 +60,19 @@ function Avaliar() {
           {step === 4 && (
             <div className="text-center">
               <p className="text-sm uppercase text-muted-foreground">Estimativa para seu {f.marca} {f.modelo} {f.ano}</p>
-              <p className="mt-2 font-display text-5xl text-primary">{brl(valor * 0.95)} – {brl(valor * 1.05)}</p>
+              <p className="mt-2 font-display text-3xl sm:text-5xl text-primary">{brl(valor * 0.95)} – {brl(valor * 1.05)}</p>
               <p className="mt-3 text-sm text-muted-foreground">Valor de referência para troca. A proposta final é feita após vistoria.</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <a href={waLink(`Olá, sou ${f.nome}. Quero agendar a vistoria do meu ${f.marca} ${f.modelo} ${f.ano}, ${f.km} km, estado ${f.estado}. Estimativa do site: ${brl(valor)}.`)} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-md bg-whatsapp py-3 font-bold uppercase text-whatsapp-foreground"><WhatsIcon />Agendar vistoria</a>
                 <Link to="/estoque" className="rounded-md bg-primary py-3 font-bold uppercase text-primary-foreground">Escolher meu novo carro</Link>
               </div>
-              <button type="button" onClick={() => setStep(1)} className="mt-4 text-sm underline">Avaliar outro carro</button>
+              <Button variant="outline" type="button" onClick={() => setStep(1)} className="mt-4 text-sm underline">Avaliar outro carro</Button>
             </div>
           )}
           {step < 4 && (
             <div className="flex justify-between pt-2">
-              {step > 1 ? <button type="button" onClick={() => setStep(step - 1)} className="font-bold uppercase">← Voltar</button> : <span />}
-              <button className="rounded-md bg-primary px-6 py-3 font-bold uppercase text-primary-foreground">{step === 3 ? "Ver avaliação" : "Continuar"}</button>
+              {step > 1 ? <Button variant="outline" type="button" onClick={() => setStep(step - 1)} className="font-bold uppercase">← Voltar</Button> : <span />}
+              <Button variant="outline" className="rounded-md bg-primary px-6 py-3 font-bold uppercase text-primary-foreground">{step === 3 ? "Ver avaliação" : "Continuar"}</Button>
             </div>
           )}
         </form>

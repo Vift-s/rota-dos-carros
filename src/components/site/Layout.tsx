@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, MapPin, Phone, Mail, Clock } from "lucide-react";
@@ -30,7 +31,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <Link to="/simulador" className="hidden rounded-md bg-primary px-4 py-2 text-sm font-bold uppercase text-primary-foreground lg:block">Simular</Link>
-        <button aria-label="Abrir menu" onClick={() => setOpen(!open)} className="lg:hidden">{open ? <X /> : <Menu />}</button>
+        <Button variant="outline" aria-label="Abrir menu" onClick={() => setOpen(!open)} className="lg:hidden">{open ? <X /> : <Menu />}</Button>
       </div>
       {open && (
         <nav className="flex flex-col border-t border-border px-6 py-3 lg:hidden">
@@ -69,7 +70,7 @@ export function WhatsAppFab() {
   return (
     <a href={waLink("Olá! Preciso de ajuda com um veículo.")} target="_blank" rel="noreferrer" aria-label="Suporte pelo WhatsApp"
       className="fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full bg-whatsapp px-4 py-3 font-bold text-whatsapp-foreground shadow-lg transition hover:scale-105">
-      <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-whatsapp opacity-30" />
+      <span className="absolute inset-0 -z-10 motion-safe:animate-ping rounded-full bg-whatsapp opacity-30" />
       <WhatsIcon className="h-6 w-6" /><span className="hidden sm:inline">Suporte</span>
     </a>
   );
@@ -123,7 +124,7 @@ export function SiteFooter() {
 export function PageHero({ kicker, title, sub }: { kicker: string; title: React.ReactNode; sub?: string }) {
   return (
     <section className="bg-secondary text-secondary-foreground">
-      <div className="mx-auto max-w-6xl px-6 py-14">
+      <div className="mx-auto max-w-6xl px-6 md:px-14 py-14">
         <p className="inline-block -skew-x-12 bg-primary px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary-foreground">{kicker}</p>
         <h1 className="mt-4 font-display text-5xl md:text-7xl">{title}</h1>
         {sub && <p className="mt-3 max-w-2xl text-secondary-foreground/75">{sub}</p>}
