@@ -1,14 +1,19 @@
-# Welcome to your Lovable project
+# Rota dos Carros
+
+Crie um site para concessionárias de carros. 
+Coloque uma fonte condizente com o tema de carros e automobilismo, coloque uma site considerando que o público é de classe média
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://rota-dos-carros.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c558fe93-0cb8-4ae5-8d6f-71e8667573a0).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +25,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
