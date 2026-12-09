@@ -3,6 +3,7 @@ import { ShieldCheck, Wrench, Repeat, BadgePercent, Star } from "lucide-react";
 import hero from "@/assets/hero-car.jpg";
 import { CARS } from "@/lib/cars";
 import { CarCard } from "@/components/site/CarCard";
+import { CAR_PHOTOS } from "@/lib/car-photos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,7 +72,7 @@ function Index() {
           <Link to="/estoque" className="font-bold uppercase text-primary hover:underline">Ver todos os {CARS.length} carros →</Link>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CARS.filter((_, i) => [0, 3, 5, 7, 11, 16].includes(i)).map((c) => <CarCard key={c.id} car={c} />)}
+          {CARS.filter((c) => CAR_PHOTOS[c.id]).map((c) => <CarCard key={c.id} car={c} />)}
         </div>
       </section>
 
