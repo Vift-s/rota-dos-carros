@@ -29,7 +29,7 @@ const perks = [
 const depo = [
   ["Mariana S.", "Troquei meu Gol no HB20 e a parcela ficou menor do que eu pagava de aluguel de carro. Atendimento nota 10!"],
   ["Ricardo P.", "Aprovaram meu financiamento no mesmo dia. Simulação no site bateu certinho com o contrato."],
-  ["Juliana e Pedro", "Compramos o Creta pra família. Carro impecável e com garantia."],
+  ["Juliana e Pedro", "Compramos o Cronos pra família, o porta-malas cabe tudo. Carro impecável e com garantia."],
 ];
 
 const faq = [
