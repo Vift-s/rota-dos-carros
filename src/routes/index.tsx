@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Wrench, Repeat, BadgePercent, Star } from "lucide-react";
 import hero from "@/assets/hero-car.jpg";
-import { CARS } from "@/lib/cars";
+import { CARS, getCar } from "@/lib/cars";
 import { CarCard } from "@/components/site/CarCard";
-import { CAR_PHOTOS } from "@/lib/car-photos";
+const DESTAQUES = ["hb20-comfort-2022", "hb20s-diamond-2022", "onix-plus-premier-2023", "argo-drive-2022", "cronos-precision-2023", "polo-highline-2022"];
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "AutoPrime Veículos | Seu próximo carro cabe no seu bolso" },
-      { name: "description", content: "Seminovos revisados como HB20, Onix, Argo e Creta, financiamento facilitado e troca justa do seu usado." },
+      { name: "description", content: "Seminovos revisados como HB20, Onix, Argo e Polo, financiamento facilitado e troca justa do seu usado." },
       { property: "og:title", content: "AutoPrime Veículos" },
       { property: "og:description", content: "Seminovos revisados com parcelas que cabem no seu bolso." },
       { property: "og:type", content: "website" },
@@ -72,7 +72,7 @@ function Index() {
           <Link to="/estoque" className="font-bold uppercase text-primary hover:underline">Ver todos os {CARS.length} carros →</Link>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CARS.filter((c) => CAR_PHOTOS[c.id]).map((c) => <CarCard key={c.id} car={c} />)}
+          {DESTAQUES.map((id) => getCar(id)!).map((c) => <CarCard key={c.id} car={c} />)}
         </div>
       </section>
 

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/estoque")({
   head: () => ({
     meta: [
       { title: "Estoque de seminovos | AutoPrime Veículos" },
-      { name: "description", content: "HB20, Onix, Argo, Polo, Creta, T-Cross, Strada e mais. Filtre por preço, categoria e câmbio." },
+      { name: "description", content: "HB20, Onix, Argo, Cronos, Polo, Virtus e mais. Filtre por preço, categoria e câmbio." },
       { property: "og:title", content: "Estoque de seminovos | AutoPrime" },
       { property: "og:description", content: "Seminovos revisados com garantia de 1 ano." },
       { property: "og:type", content: "website" },
@@ -39,7 +39,7 @@ function Estoque() {
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="grid gap-3 rounded-lg border border-border bg-card p-4 md:grid-cols-5">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: HB20, Onix…" className={sel + " md:col-span-2"} />
-          <select value={cat} onChange={(e) => setCat(e.target.value)} className={sel}>{["Todos", "Hatch", "Sedan", "SUV", "Picape"].map((x) => <option key={x}>{x}</option>)}</select>
+          <select value={cat} onChange={(e) => setCat(e.target.value)} className={sel}>{["Todos", "Hatch", "Sedan"].map((x) => <option key={x}>{x}</option>)}</select>
           <select value={cambio} onChange={(e) => setCambio(e.target.value)} className={sel}>{["Todos", "Manual", "Automático"].map((x) => <option key={x}>{x}</option>)}</select>
           <select value={ord} onChange={(e) => setOrd(e.target.value)} className={sel}>
             <option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="km">Menor km</option><option value="ano">Mais novo</option>
